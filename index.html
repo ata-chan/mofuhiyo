@@ -230,7 +230,7 @@
         white-space: nowrap;
       }
 
-      /* 上部固定の小さなピル型ナビ（消えたま特設サイトと同じ形）：
+      /* 上部固定の小さなピル型ナビ（消えたま公式サイトと同じ形）：
          タイトル小・左／メニューは横スクロール／BGMボタン小・右。
          ヒーローの外（body直下）に置くことで、スクロールしても
          ページの最後まで上部に残る */
@@ -1106,6 +1106,15 @@
       footer p { margin: 2px 0; letter-spacing: 0.08em; }
       footer .bgm-credit { margin-top: 14px; font-size: 0.78rem; opacity: 0.85; }
       footer .bgm-credit + .bgm-credit { margin-top: 2px; }
+      footer .author-link { margin-top: 16px; }
+      footer .author-link a {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 8px 22px; border-radius: 999px;
+        background: var(--paper); border: 2px dashed var(--pink);
+        color: var(--brown); font-weight: 900; font-size: 0.92rem;
+        letter-spacing: 0.04em; text-decoration: none;
+      }
+      footer .author-link a:hover { background: var(--cream-deep); }
 
       /* ---------- 追加演出 ---------- */
       /* ファーストビュー段階表示（ナビとボタンは最初から使える。
@@ -1578,6 +1587,7 @@
           <a href="#entrance"><svg class="drawer-paw" aria-hidden="true"><use href="#paw"/></svg>ふたつの物語</a>
           <a href="#faq"><svg class="drawer-paw" aria-hidden="true"><use href="#paw"/></svg>よくある質問</a>
           <a href="#news"><svg class="drawer-paw" aria-hidden="true"><use href="#paw"/></svg>お知らせ</a>
+          <a href="https://ata-chan.github.io/author/" target="_blank" rel="noopener"><svg class="drawer-paw" aria-hidden="true"><use href="#paw"/></svg>作家ページへ</a>
           <div class="drawer-foot" aria-hidden="true">
             <svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg>
           </div>
@@ -2059,7 +2069,7 @@
             <li><time datetime="2026-12-22">2026.12.22</time><span>シリーズ入口として整理しました。いぬ版・ねこ版の特設サイトへの案内と、四季のお庭の季節ボタンを追加しています。</span></li>
             <li><time datetime="2026-12-22">2026.12.22</time><span>「もふもふ日和って？」「シリーズ紹介」「思い出を残そう」「よくある質問」を追加しました。登場する子たちは、タップすると大きく表示されます。</span></li>
             <li><time datetime="2026-12-22">2026.12.22</time><span>新しい画像でページを組み直しました。四季の背景や、昼から夜へ変わるお部屋もお楽しみください。</span></li>
-            <li><time datetime="2026-12-22">2026.12.22</time><span>特設サイト風ページの試作を用意しました。</span></li>
+            <li><time datetime="2026-12-22">2026.12.22</time><span>特設サイトを公開しました。</span></li>
           </ul>
           <div class="news-more" id="newsMore">
             <ul class="news-list">
@@ -2120,6 +2130,7 @@
       <svg class="paw" aria-hidden="true"><use href="#paw"/></svg>
       <p>もふもふ日和｜シリーズ入口・無料版</p>
       <p>ふたりで一匹をお世話する、もふもふな時間</p>
+      <p class="author-link"><a href="https://ata-chan.github.io/author/" target="_blank" rel="noopener">作家ページへ →</a></p>
       <p class="bgm-credit">BGM:『小鳥のおうち』作曲 のる（OpenTracks）</p>
       <p class="bgm-credit">音源の抽出・再利用は禁止です</p>
     </footer>
