@@ -287,21 +287,32 @@
       }
       nav.pills .nav-links a:hover, nav.pills .nav-title:hover { background: var(--cream-deep); }
       nav.pills .nav-links a:active { background: #f3e2c2; }
-      /* 横スクロール用の小さな矢印ボタン（端まで来たら消える） */
+      /* 横スクロール用の矢印ボタン（端まで来たら消える）。
+         タップ範囲は44×44px、見た目の丸は32px（::before）。
+         上下の負マージンでヘッダーの高さは従来どおりに保ち、
+         左の負マージンはメニューのフェード余白に重ねるだけにして
+         項目の文字には被せない。右はBGMボタンとの間に
+         見た目で14pxほどの余白を取る */
       .nav-scroll-hint {
         display: grid; place-items: center;
-        flex: 0 0 auto; width: 24px; height: 24px; margin-left: -28px; margin-right: 4px;
+        flex: 0 0 auto; width: 44px; height: 44px;
+        margin: -5px 6px -5px -20px;
         padding: 0; border: none; border-radius: 50%;
-        background: var(--orange); color: #fff;
-        font-family: inherit; font-size: 1.15rem; font-weight: 900; line-height: 1;
-        box-shadow: 0 2px 6px rgba(217, 111, 36, 0.4);
+        background: transparent; color: #fff;
+        font-family: inherit; font-size: 1.35rem; font-weight: 900; line-height: 1;
         cursor: pointer; position: relative; z-index: 2;
-        transition: background 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
       }
-      .nav-scroll-hint:hover { background: var(--orange-deep); }
-      .nav-scroll-hint:active { background: var(--orange-deep); }
+      .nav-scroll-hint::before {
+        content: ""; position: absolute; inset: 6px; z-index: -1;
+        border-radius: 50%; background: var(--orange);
+        box-shadow: 0 2px 6px rgba(217, 111, 36, 0.4);
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .nav-scroll-hint:hover::before { background: var(--orange-deep); }
+      .nav-scroll-hint:active::before { background: var(--orange-deep); transform: scale(0.94); }
       .nav-scroll-hint.is-left {
-        margin-left: 2px; margin-right: -28px;
+        margin-left: 4px; margin-right: -20px;
         animation: none;
       }
       .nav-scroll-hint.is-end, .nav-scroll-hint.is-start {
@@ -748,6 +759,11 @@
         border-radius: 999px; border: 2px solid var(--line);
         background: var(--paper); color: var(--brown);
         font-family: inherit; font-size: 0.85rem; font-weight: 900; line-height: 1; cursor: pointer;
+        position: relative; -webkit-tap-highlight-color: transparent;
+      }
+      /* 見た目はそのまま、タップ範囲だけ高さ44pxまで広げる */
+      .bgm-more::after {
+        content: ""; position: absolute; inset: -5px -2px; border-radius: 999px;
       }
       .bgm-more[aria-expanded="true"] { background: var(--cream-deep); border-color: var(--orange); }
       .bgm-popover {
@@ -1427,6 +1443,7 @@
         .drawer-foot svg:nth-child(2) { color: rgba(242, 167, 160, 0.55); }
         .drawer-foot svg:nth-child(3) { transform: translateY(5px) rotate(16deg); color: rgba(157, 185, 138, 0.55); }
         .bgm-more { width: 24px; height: 32px; }
+        .bgm-more::after { inset: -6px -4px; }
         /* ☰：タップ範囲44px、見た目の丸は34px */
         .nav-menu-toggle {
           width: 44px; height: 44px; margin-top: -4px; margin-bottom: -4px;
@@ -1510,7 +1527,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .more-btn .chev, .btn, .kid, .scene, .season .char, nav.pills a, .bgm-toggle, .nav-scroll-hint { transition: none; }
+        .more-btn .chev, .btn, .kid, .scene, .season .char, nav.pills a, .bgm-toggle, .nav-scroll-hint, .nav-scroll-hint::before { transition: none; }
         .bgm-toggle[aria-pressed="true"] svg, .nav-scroll-hint { animation: none; }
         .hero .paw, .float-deco, .catch, .season .char, .char-row img,
         img[src*="char-secret"], .hero .badge, .hero .main-visual,
