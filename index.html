@@ -1531,6 +1531,41 @@
         .paw-progress .pp-paw, .paw-progress .pp-heart { transition: none; }
         .reveal-init { opacity: 1; translate: none; transition: none; }
       }
+
+      /* ---------- 足跡ポインタ（いぬ・ねこの肉球） ----------
+         ポインタ自体を、肉球と指の跡が分かる足跡に変える。
+         通常は32pxの足跡、リンク・ボタン上では少し大きくなって
+         小さなハートが添えられる。ホットスポットは肉球の中心付近。
+         マウス等の細かいポインタで、動きを減らす設定でないときだけ有効
+         （タッチ端末と prefers-reduced-motion では通常カーソルのまま）。
+         テキスト入力は通常のテキストカーソルに戻す。 */
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        html, body, body * {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate%28-8 16 16%29' fill='%23e8873a' stroke='%23fff8e8' stroke-width='1.7'%3E%3Cellipse cx='7' cy='14' rx='3' ry='4.1' transform='rotate%28-20 7 14%29'/%3E%3Cellipse cx='12.4' cy='8.6' rx='3.2' ry='4.5' transform='rotate%28-7 12.4 8.6%29'/%3E%3Cellipse cx='19.6' cy='8.6' rx='3.2' ry='4.5' transform='rotate%287 19.6 8.6%29'/%3E%3Cellipse cx='25' cy='14' rx='3' ry='4.1' transform='rotate%2820 25 14%29'/%3E%3Cpath d='M9.4 21.6C9.4 17.9 12.3 15.7 16 15.7c3.7 0 6.6 2.2 6.6 5.9 0 3.8-2.8 6-6.6 6s-6.6-2.2-6.6-6Z'/%3E%3Cellipse cx='13.1' cy='19.7' rx='2' ry='1.1' fill='%23ffe9bf' stroke='none' opacity='.9' transform='rotate%28-24 13.1 19.7%29'/%3E%3C/g%3E%3C/svg%3E") 17 22, auto !important;
+        }
+        body a[href], body a[href] *,
+        body button, body button *,
+        body summary, body summary *,
+        body label[for], body select,
+        body input[type="range"], body input[type="checkbox"],
+        body input[type="radio"], body input[type="button"],
+        body input[type="submit"], body input[type="reset"],
+        body [role="button"], body [role="button"] *,
+        body .pettable, body .pettable * {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg transform='translate%280 2%29 scale%281.08%29 rotate%28-8 16 16%29' fill='%23e8873a' stroke='%23fff8e8' stroke-width='1.7'%3E%3Cellipse cx='7' cy='14' rx='3' ry='4.1' transform='rotate%28-20 7 14%29'/%3E%3Cellipse cx='12.4' cy='8.6' rx='3.2' ry='4.5' transform='rotate%28-7 12.4 8.6%29'/%3E%3Cellipse cx='19.6' cy='8.6' rx='3.2' ry='4.5' transform='rotate%287 19.6 8.6%29'/%3E%3Cellipse cx='25' cy='14' rx='3' ry='4.1' transform='rotate%2820 25 14%29'/%3E%3Cpath d='M9.4 21.6C9.4 17.9 12.3 15.7 16 15.7c3.7 0 6.6 2.2 6.6 5.9 0 3.8-2.8 6-6.6 6s-6.6-2.2-6.6-6Z'/%3E%3Cellipse cx='13.1' cy='19.7' rx='2' ry='1.1' fill='%23ffe9bf' stroke='none' opacity='.9' transform='rotate%28-24 13.1 19.7%29'/%3E%3C/g%3E%3Cpath d='M28.5 11.2C24 8 23.1 5.7 24.5 4c1.2-1.5 3.5-1.2 4 .7.5-1.9 2.8-2.2 4-.7 1.4 1.7.5 4-4 7.2Z' fill='%23e58a94' stroke='%23fff8e8' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 19 25, pointer !important;
+        }
+        body input[type="text"], body input[type="search"],
+        body input[type="email"], body input[type="url"],
+        body input[type="tel"], body input[type="password"],
+        body input[type="number"], body textarea,
+        body [contenteditable="true"], body [contenteditable=""] {
+          cursor: text !important;
+        }
+        body button:disabled, body input:disabled,
+        body select:disabled, body textarea:disabled {
+          cursor: not-allowed !important;
+        }
+      }
     </style>
     <noscript><style>.gate { display: none; } body.gate-open { overflow: auto; }</style></noscript>
   </head>
